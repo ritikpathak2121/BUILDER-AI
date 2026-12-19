@@ -12,6 +12,6 @@ export function authMiddleware(req, res, next) {
         req.user = decoded;
         next()
     } catch (error) {
-        res.status(401).json({error: "Session expired or invalid. Please sign in again."})
+       return res.status(401).json({error: "Session expired or invalid. Please sign in again."})
     }
 }
